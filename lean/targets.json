@@ -24,6 +24,30 @@
           "value": "判定在双方独立抽取测量设置时，标准 CHSH 实验能否从一份 Bell 单态取得反对局域实在论的最强统计证据。"
         }
       },
+      "review": {
+        "boundary_cases": "Point masses and zero setting weights are available, zero-probability divergence terms vanish, and missing local support gives positive infinity.",
+        "correspondence": {
+          "conclusion": "The reference table is attainable and its strength bounds every experiment in the fixed-state class.",
+          "correspondence": "The frozen target uses the singlet Born expansion, separate setting simplexes, dependent response functions, and the exact parity form of Table Fourteen.",
+          "definitions": "Definition Two optimizes independent setting distributions against the best-fitting local response mixture by relative entropy from the quantum law to the local law.",
+          "hypotheses": "The state is one Bell singlet, each party measures its own qubit, and the setting and outcome families are finite and nonempty.",
+          "reviewer": "site-review-e3H39mvbdy5Hj9UXn5laq_9poEJz8M0BHv57bOsLHw8",
+          "scope": "This is the original independent third conjecture. The fixed-experiment calculation and the distinct two-singlet comparison retain their respective proof credit.",
+          "source_statement": "Conjecture Three on page eleven of the June 2004 preprint asks whether the Clauser–Horne–Shimony–Holt experiment is best with the Bell singlet state."
+        },
+        "dependencies": "The audited Lean source imports Mathlib. The paper supplies the domain, relative entropy convention, exact table, and the fixed-experiment benchmark calculation.",
+        "domains": "Arbitrary positive finite setting counts and setting-dependent positive outcome counts are supported. Both effects are complex matrices acting on two-dimensional local spaces.",
+        "evidence": {
+          "audit_sha256": "cdad148eefb7c217a0e23866e987f44a4e15982960eb8a2e11f1366e3edb60ee",
+          "owner_pull_request": 1,
+          "proposal_sha256": "674a84751c0ac3227e2c2d91c5361ee15624441303734081f4efcdad998b0c27"
+        },
+        "nonvacuity": "The identity gives one-outcome measurements and response probability spaces are nonempty. The paper’s CHSH projectors are transported to the singlet by a local unitary.",
+        "preparer": "site-publication-826dfc4e13c11ba8a0243b8f09570c6de688ef76",
+        "reviewer": "site-review-e3H39mvbdy5Hj9UXn5laq_9poEJz8M0BHv57bOsLHw8",
+        "source_sha256": "630415527c33d6403b6cbd023e87f9455036a070e95af414b006749cc976848e",
+        "target_digest": "8ad9cf4fc277eec73dee034d237d3a74582131396d7ac8e51c4225e2b4345272"
+      },
       "source": {
         "authors": [
           "Wim van Dam",
@@ -36,7 +60,7 @@
         "revision": "826dfc4e13c11ba8a0243b8f09570c6de688ef76",
         "sha256": "630415527c33d6403b6cbd023e87f9455036a070e95af414b006749cc976848e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8ad9cf4fc277eec73dee034d237d3a74582131396d7ac8e51c4225e2b4345272"
     }
   }
