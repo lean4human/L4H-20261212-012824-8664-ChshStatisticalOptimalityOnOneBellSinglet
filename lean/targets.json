@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-012824-8664-ChshStatisticalOptimalityOnOneBellSinglet",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Fix one copy of the Bell singlet $|\\psi^-\\rangle=(|01\\rangle-|10\\rangle)/\\sqrt{2}$. Alice and Bob each hold one qubit. Each party can choose any positive finite number of settings and any positive finite number of outcomes for each setting. At each setting the party performs a local positive operator-valued measurement on that qubit.\n\nThe conjecture is that the standard Clauser–Horne–Shimony–Holt experiment, with the conditional probability table $Q^{\\mathrm{CHSH}}$ given below, attains the largest statistical strength. In the sense of Definition Two, every experiment $Q$ on this singlet satisfies\n$$\nS^{\\mathrm{UC}}(Q)\\le S^{\\mathrm{UC}}(Q^{\\mathrm{CHSH}}).\n$$\nThe reference table is realized by a measurement pair on the same singlet and has statistical strength approximately $0.0462738469$ bits per trial.",
+          "title": "The CHSH statistical optimality conjecture for a single Bell singlet",
+          "value": "Determines whether the standard CHSH experiment extracts the greatest statistical evidence against local realism from one Bell singlet under independent setting sampling."
+        },
+        "zh": {
+          "statement": "固定一份 Bell 单态 $|\\psi^-\\rangle=(|01\\rangle-|10\\rangle)/\\sqrt{2}$，Alice 和 Bob 各持有其中一个量子比特。双方可各自选取任意非空有限组测量设置，每个设置可有任意非空有限个结果。每方在自己的量子比特上执行该设置对应的局部正算子值测量。\n\n猜想是，具有下述条件概率表 $Q^{\\mathrm{CHSH}}$ 的标准 Clauser–Horne–Shimony–Holt 实验达到最大的统计强度。按定义二，对这份单态上的任意实验 $Q$，都有\n$$\nS^{\\mathrm{UC}}(Q)\\le S^{\\mathrm{UC}}(Q^{\\mathrm{CHSH}}).\n$$\n基准概率表可由同一单态上的一对局部测量族实现，其统计强度约为每次试验 $0.0462738469$ 比特。",
+          "title": "单份 Bell 单态上的 CHSH 统计最优性猜想",
+          "value": "判定在双方独立抽取测量设置时，标准 CHSH 实验能否从一份 Bell 单态取得反对局域实在论的最强统计证据。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Wim van Dam",
+          "Richard D. Gill",
+          "Peter D. Grünwald"
+        ],
+        "locator": "arXiv version two, Section Six, subsection D, Conjecture Three, page 11.",
+        "path": "README.md",
+        "prior_credit": "Van Dam, Gill and Grünwald determine the strength of the fixed CHSH experiment. Trureturing proves the separate two-singlet comparison with that benchmark. A global upper bound for experiments on one singlet remains unestablished in the checked sources.",
+        "revision": "826dfc4e13c11ba8a0243b8f09570c6de688ef76",
+        "sha256": "630415527c33d6403b6cbd023e87f9455036a070e95af414b006749cc976848e"
+      },
+      "state": "preparing",
+      "target_digest": "8ad9cf4fc277eec73dee034d237d3a74582131396d7ac8e51c4225e2b4345272"
+    }
+  }
 }
