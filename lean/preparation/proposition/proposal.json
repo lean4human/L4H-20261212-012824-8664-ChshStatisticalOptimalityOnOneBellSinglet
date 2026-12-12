@@ -1,0 +1,125 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Each party can choose any positive finite number of settings and any positive finite number of outcomes for each setting. At each setting the party performs a local positive operator-valued measurement on that qubit.",
+      "id": "finite-local-measurements",
+      "lean_fragment": "    let Effect := Matrix (Fin 2) (Fin 2) ℂ\n    let Measurement (m : ℕ) (r : Fin m → ℕ) := (a : Fin m) → Fin (r a) → Effect\n    let positiveEffect (E : Effect) : Prop :=\n      (∀ i j, E j i = star (E i j)) ∧\n      ∀ v : Fin 2 → ℂ,\n        0 ≤ (Finset.univ.sum (fun i => Finset.univ.sum (fun j =>\n          star (v i) * E i j * v j))).re\n    let isMeasurement (m : ℕ) (r : Fin m → ℕ) (E : Measurement m r) : Prop :=\n      ∀ a, (∀ x, positiveEffect (E a x)) ∧ (Finset.univ.sum (E a)) = (1 : Effect)\n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each setting $a$ of Alice and $b$ of Bob, the effects $E_x^a$ and $F_y^b$ are positive semidefinite operators on $\\mathbb{C}^2$. For each setting, the effects sum to the identity on that party’s qubit. The conditional outcome law is\n$$ Q_{ab}(x,y)=\\langle\\psi^-|E_x^a\\otimes F_y^b|\\psi^-\\rangle. $$",
+      "id": "single-singlet-born-law",
+      "lean_fragment": "    let born (E F : Effect) : ℝ :=\n      ((E 0 0 * F 1 1 + E 1 1 * F 0 0 - E 0 1 * F 1 0 - E 1 0 * F 0 1) / 2).re\n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The setting law is the product $\\sigma_{ab}=\\alpha(a)\\beta(b)$ of arbitrary setting distributions, including distributions with zero weights.",
+      "id": "independent-setting-laws",
+      "lean_fragment": "      ⨆ α : stdSimplex ℝ (Fin m), ⨆ β : stdSimplex ℝ (Fin n),\n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A local model is a probability distribution $\\pi$ on all pairs $(f,g)$ of deterministic response functions, where each response selects an outcome of its own setting. Its conditional law is\n$$ P_{ab;\\pi}(x,y)=\\sum_{f,g:\\, f(a)=x,\\, g(b)=y}\\pi(f,g). $$",
+      "id": "local-response-mixtures",
+      "lean_fragment": "        ⨅ μ : stdSimplex ℝ (((a : Fin m) → Fin (r a)) × ((b : Fin n) → Fin (s b))),\n          let Trial := (Sigma fun a : Fin m => Fin (r a)) × (Sigma fun b : Fin n => Fin (s b))\n          let localProb (z : Trial) : ℝ :=\n            Finset.univ.sum (fun t : ((a : Fin m) → Fin (r a)) × ((b : Fin n) → Fin (s b)) =>\n              if t.1 z.1.1 = z.1.2 ∧ t.2 z.2.1 = z.2.2 then μ.val t else 0)\n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Both joint laws use the same $\\sigma$, so $Q_\\sigma(a,b,x,y)=\\sigma_{ab}Q_{ab}(x,y)$ and $P_{\\sigma;\\pi}(a,b,x,y)=\\sigma_{ab}P_{ab;\\pi}(x,y)$. Define\n$$\nS^{\\mathrm{UC}}(Q)=\\sup_{\\alpha,\\beta}\\inf_{\\pi}\nD_2\\!\\left(Q_{\\alpha\\otimes\\beta}\\middle\\|P_{\\alpha\\otimes\\beta;\\pi}\\right),\n\\qquad D_2(R\\|T)=\\sum_z R(z)\\log_2\\frac{R(z)}{T(z)}.\n$$",
+      "id": "joint-law-and-relative-entropy",
+      "lean_fragment": "          let settingProb (z : Trial) : ℝ := α.val z.1.1 * β.val z.2.1\n          divergence Trial\n            (fun z => settingProb z * q z.1.1 z.2.1 z.1.2 z.2.2)\n            (fun z => settingProb z * localProb z)\n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A term with $R(z)=0$ contributes zero. If $R(z)>0$ and $T(z)=0$ at any event, the divergence is $+\\infty$.",
+      "id": "relative-entropy-support",
+      "lean_fragment": "    let divergence (ι : Type) [Fintype ι] (q p : ι → ℝ) : EReal :=\n      if ∀ z, p z = 0 → q z = 0 then\n        ((Finset.univ.sum (fun z => q z * Real.log (q z / p z)) / Real.log 2 : ℝ) : EReal)\n      else ⊤\n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the reference experiment, $a,b,x,y\\in\\{0,1\\}$, with zero-based settings and with false and true encoded as zero and one. Let $\\oplus$ denote addition modulo two. Table Fourteen gives\n$$\nQ^{\\mathrm{CHSH}}_{ab}(x,y)=\n\\begin{cases}\n\\frac14+\\frac{\\sqrt{2}}8 & \\text{if } x\\oplus y=ab,\\\\\n\\frac14-\\frac{\\sqrt{2}}8 & \\text{otherwise}.\n\\end{cases}\n$$",
+      "id": "exact-chsh-table",
+      "lean_fragment": "    let twoOutcomes : Fin 2 → ℕ := fun _ => 2\n    let chsh (a b x y : Fin 2) : ℝ :=\n      if (x = y ↔ ¬ (a = 1 ∧ b = 1)) then 1 / 4 + Real.sqrt 2 / 8\n      else 1 / 4 - Real.sqrt 2 / 8\n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The reference table is realized by a measurement pair on the same singlet",
+      "id": "chsh-realization-on-the-same-state",
+      "lean_fragment": "    (∃ E F : Measurement 2 twoOutcomes,\n      isMeasurement 2 twoOutcomes E ∧ isMeasurement 2 twoOutcomes F ∧\n      ∀ a b x y, born (E a x) (F b y) = chsh a b x y) ∧\n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture is that the standard Clauser–Horne–Shimony–Holt experiment, with the conditional probability table $Q^{\\mathrm{CHSH}}$ given below, attains the largest statistical strength. In the sense of Definition Two, every experiment $Q$ on this singlet satisfies\n$$\nS^{\\mathrm{UC}}(Q)\\le S^{\\mathrm{UC}}(Q^{\\mathrm{CHSH}}).\n$$",
+      "id": "global-optimality-on-one-singlet",
+      "lean_fragment": "    ∀ (m n : ℕ), 0 < m → 0 < n →\n      ∀ (r : Fin m → ℕ) (s : Fin n → ℕ), (∀ a, 0 < r a) → (∀ b, 0 < s b) →\n      ∀ (E : Measurement m r) (F : Measurement n s),\n        isMeasurement m r E → isMeasurement n s F →\n        strength m n r s (fun a b x y => born (E a x) (F b y)) ≤\n          strength 2 2 twoOutcomes twoOutcomes chsh",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-826dfc4e13c11ba8a0243b8f09570c6de688ef76",
+  "reading": {
+    "en": {
+      "contribution": "This formulation makes the comparison precise by allowing every finite local measurement family, specifying the relative entropy objective in bits and requiring the standard Clauser–Horne–Shimony–Holt reference to be attainable on the same state.",
+      "credit": "Wim van Dam, Richard D. Gill and Peter D. Grünwald posed Conjecture Three and calculated the strength of the fixed reference experiment. Trureturing established a comparison for the separate two-singlet Conjecture Five.",
+      "motivation": "The experiment uses measurements on a single shared Bell singlet to distinguish quantum predictions from local realist models. Optimizing independently sampled settings gives the statistical evidence per trial to compare across experiments.",
+      "statement": "Fix one copy of the Bell singlet $|\\psi^-\\rangle=(|01\\rangle-|10\\rangle)/\\sqrt{2}$. Alice and Bob each hold one qubit. Each party can choose any positive finite number of settings and any positive finite number of outcomes for each setting. At each setting the party performs a local positive operator-valued measurement on that qubit.\n\nThe conjecture is that the standard Clauser–Horne–Shimony–Holt experiment, with the conditional probability table $Q^{\\mathrm{CHSH}}$ given below, attains the largest statistical strength. In the sense of Definition Two, every experiment $Q$ on this singlet satisfies\n$$\nS^{\\mathrm{UC}}(Q)\\le S^{\\mathrm{UC}}(Q^{\\mathrm{CHSH}}).\n$$\nThe reference table is realized by a measurement pair on the same singlet and has statistical strength approximately $0.0462738469$ bits per trial.",
+      "title": "The CHSH statistical optimality conjecture for a single Bell singlet"
+    },
+    "zh": {
+      "contribution": "这一陈述明确允许任意有限局部测量族，以比特计的相对熵衡量统计强度，并要求标准 Clauser–Horne–Shimony–Holt 基准在同一单态上可实现。",
+      "credit": "Wim van Dam、Richard D. Gill 与 Peter D. Grünwald 提出猜想三，并计算了固定基准实验的统计强度。Trureturing 证明了猜想五中的双份单态比较。",
+      "motivation": "用一份共享 Bell 单态的测量区分量子预测与局域实在模型。双方独立抽取设置时，优化设置分布所得的每次试验统计证据可以用来比较不同实验。",
+      "statement": "固定一份 Bell 单态 $|\\psi^-\\rangle=(|01\\rangle-|10\\rangle)/\\sqrt{2}$，Alice 和 Bob 各持有其中一个量子比特。双方可各自选取任意非空有限组测量设置，每个设置可有任意非空有限个结果。每方在自己的量子比特上执行该设置对应的局部正算子值测量。\n\n猜想是，具有下述条件概率表 $Q^{\\mathrm{CHSH}}$ 的标准 Clauser–Horne–Shimony–Holt 实验达到最大的统计强度。按定义二，对这份单态上的任意实验 $Q$，都有\n$$\nS^{\\mathrm{UC}}(Q)\\le S^{\\mathrm{UC}}(Q^{\\mathrm{CHSH}}).\n$$\n基准概率表可由同一单态上的一对局部测量族实现，其统计强度约为每次试验 $0.0462738469$ 比特。",
+      "title": "单份 Bell 单态上的 CHSH 统计最优性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-012824-8664-ChshStatisticalOptimalityOnOneBellSinglet",
+  "review_scope": {
+    "boundary_cases": "Point masses and zero setting weights are available, zero-probability divergence terms vanish, and missing local support gives positive infinity.",
+    "correspondence": {
+      "conclusion": "The reference table is attainable and its strength bounds every experiment in the fixed-state class.",
+      "correspondence": "The frozen target uses the singlet Born expansion, separate setting simplexes, dependent response functions, and the exact parity form of Table Fourteen.",
+      "definitions": "Definition Two optimizes independent setting distributions against the best-fitting local response mixture by relative entropy from the quantum law to the local law.",
+      "hypotheses": "The state is one Bell singlet, each party measures its own qubit, and the setting and outcome families are finite and nonempty.",
+      "reviewer": "site-review-e3H39mvbdy5Hj9UXn5laq_9poEJz8M0BHv57bOsLHw8",
+      "scope": "This is the original independent third conjecture. The fixed-experiment calculation and the distinct two-singlet comparison retain their respective proof credit.",
+      "source_statement": "Conjecture Three on page eleven of the June 2004 preprint asks whether the Clauser–Horne–Shimony–Holt experiment is best with the Bell singlet state."
+    },
+    "dependencies": "The audited Lean source imports Mathlib. The paper supplies the domain, relative entropy convention, exact table, and the fixed-experiment benchmark calculation.",
+    "domains": "Arbitrary positive finite setting counts and setting-dependent positive outcome counts are supported. Both effects are complex matrices acting on two-dimensional local spaces.",
+    "nonvacuity": "The identity gives one-outcome measurements and response probability spaces are nonempty. The paper’s CHSH projectors are transported to the singlet by a local unitary.",
+    "preparer": "site-publication-826dfc4e13c11ba8a0243b8f09570c6de688ef76",
+    "reviewer": "site-review-e3H39mvbdy5Hj9UXn5laq_9poEJz8M0BHv57bOsLHw8",
+    "source_sha256": "630415527c33d6403b6cbd023e87f9455036a070e95af414b006749cc976848e",
+    "target_digest": "8ad9cf4fc277eec73dee034d237d3a74582131396d7ac8e51c4225e2b4345272"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Wim van Dam",
+      "Richard D. Gill",
+      "Peter D. Grünwald"
+    ],
+    "locator": "arXiv version two, Section Six, subsection D, Conjecture Three, page 11.",
+    "path": "README.md",
+    "prior_credit": "Van Dam, Gill and Grünwald determine the strength of the fixed CHSH experiment. Trureturing proves the separate two-singlet comparison with that benchmark. A global upper bound for experiments on one singlet remains unestablished in the checked sources.",
+    "revision": "826dfc4e13c11ba8a0243b8f09570c6de688ef76",
+    "sha256": "630415527c33d6403b6cbd023e87f9455036a070e95af414b006749cc976848e"
+  },
+  "source_digest": "630415527c33d6403b6cbd023e87f9455036a070e95af414b006749cc976848e",
+  "sources": {
+    "README.md": {
+      "sha256": "630415527c33d6403b6cbd023e87f9455036a070e95af414b006749cc976848e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    let Effect := Matrix (Fin 2) (Fin 2) ℂ\n    let Measurement (m : ℕ) (r : Fin m → ℕ) := (a : Fin m) → Fin (r a) → Effect\n    let positiveEffect (E : Effect) : Prop :=\n      (∀ i j, E j i = star (E i j)) ∧\n      ∀ v : Fin 2 → ℂ,\n        0 ≤ (Finset.univ.sum (fun i => Finset.univ.sum (fun j =>\n          star (v i) * E i j * v j))).re\n    let isMeasurement (m : ℕ) (r : Fin m → ℕ) (E : Measurement m r) : Prop :=\n      ∀ a, (∀ x, positiveEffect (E a x)) ∧ (Finset.univ.sum (E a)) = (1 : Effect)\n    let born (E F : Effect) : ℝ :=\n      ((E 0 0 * F 1 1 + E 1 1 * F 0 0 - E 0 1 * F 1 0 - E 1 0 * F 0 1) / 2).re\n    let divergence (ι : Type) [Fintype ι] (q p : ι → ℝ) : EReal :=\n      if ∀ z, p z = 0 → q z = 0 then\n        ((Finset.univ.sum (fun z => q z * Real.log (q z / p z)) / Real.log 2 : ℝ) : EReal)\n      else ⊤\n    let strength (m n : ℕ) (r : Fin m → ℕ) (s : Fin n → ℕ)\n        (q : (a : Fin m) → (b : Fin n) → Fin (r a) → Fin (s b) → ℝ) : EReal :=\n      ⨆ α : stdSimplex ℝ (Fin m), ⨆ β : stdSimplex ℝ (Fin n),\n        ⨅ μ : stdSimplex ℝ (((a : Fin m) → Fin (r a)) × ((b : Fin n) → Fin (s b))),\n          let Trial := (Sigma fun a : Fin m => Fin (r a)) × (Sigma fun b : Fin n => Fin (s b))\n          let localProb (z : Trial) : ℝ :=\n            Finset.univ.sum (fun t : ((a : Fin m) → Fin (r a)) × ((b : Fin n) → Fin (s b)) =>\n              if t.1 z.1.1 = z.1.2 ∧ t.2 z.2.1 = z.2.2 then μ.val t else 0)\n          let settingProb (z : Trial) : ℝ := α.val z.1.1 * β.val z.2.1\n          divergence Trial\n            (fun z => settingProb z * q z.1.1 z.2.1 z.1.2 z.2.2)\n            (fun z => settingProb z * localProb z)\n    let twoOutcomes : Fin 2 → ℕ := fun _ => 2\n    let chsh (a b x y : Fin 2) : ℝ :=\n      if (x = y ↔ ¬ (a = 1 ∧ b = 1)) then 1 / 4 + Real.sqrt 2 / 8\n      else 1 / 4 - Real.sqrt 2 / 8\n    (∃ E F : Measurement 2 twoOutcomes,\n      isMeasurement 2 twoOutcomes E ∧ isMeasurement 2 twoOutcomes F ∧\n      ∀ a b x y, born (E a x) (F b y) = chsh a b x y) ∧\n    ∀ (m n : ℕ), 0 < m → 0 < n →\n      ∀ (r : Fin m → ℕ) (s : Fin n → ℕ), (∀ a, 0 < r a) → (∀ b, 0 < s b) →\n      ∀ (E : Measurement m r) (F : Measurement n s),\n        isMeasurement m r E → isMeasurement n s F →\n        strength m n r s (fun a b x y => born (E a x) (F b y)) ≤\n          strength 2 2 twoOutcomes twoOutcomes chsh\n",
+    "state": "preparing",
+    "target_digest": "8ad9cf4fc277eec73dee034d237d3a74582131396d7ac8e51c4225e2b4345272"
+  },
+  "target_id": "proposition"
+}

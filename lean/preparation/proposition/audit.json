@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "One setting and one outcome per setting are permitted. An individual effect can be the zero matrix, and each setting still sums to identity.",
+      "clause": "finite-local-measurements",
+      "conclusion": "Every such pair induces an eligible conditional outcome law on the two qubits of the fixed state.",
+      "definitions": "An effect is a two by two complex matrix. Hermitian symmetry and positivity of every quadratic form specify a positive effect. An identity sum imposes normalization.",
+      "dependencies": "Appendix One describes the finite setting and outcome families. The Lean encoding uses finite matrices, conjugation and finite sums from Mathlib.",
+      "hypotheses": "The final quantifiers impose positive setting and outcome counts and require the measurement predicates for the two families.",
+      "nonvacuity": "A one-outcome measurement with identity effect meets the predicate on either qubit. The comparison therefore has experiments in its domain.",
+      "quantifiers": "Quantify over each party’s finite setting family and each setting’s own finite outcome family, then over both local measurement families.",
+      "scope_and_credit": "The authors’ unrestricted finite outcome laws are represented by finite local positive operator-valued measurements on the fixed state. Conjecture Three fixes the state and varies the experiments.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero effect gives zero probability. Summation over both parties’ normalized measurement effects gives the singlet expectation of the identity.",
+      "clause": "single-singlet-born-law",
+      "conclusion": "The Born expression gives the conditional probability used by the benchmark realization and by the general comparison.",
+      "definitions": "The real part of the two diagonal products minus the two crossed products, divided by two, expands the singlet expectation in the computational basis.",
+      "dependencies": "The normalized singlet has support on the two opposite-bit basis vectors. Its relative minus sign produces both crossed terms in the frozen expression.",
+      "hypotheses": "The two measured systems are the qubits of one normalized Bell singlet, and each effect acts on its own qubit.",
+      "nonvacuity": "Identity effects give probability one, so this conditional law is defined even for the one-setting, one-outcome case.",
+      "quantifiers": "For every pair of settings and every allowed outcome pair, apply the Born pairing to the two respective effects.",
+      "scope_and_credit": "Section Two and Appendix One refer to the outcome law induced by the measured state. Appendix Three supplies the CHSH settings on a locally equivalent Bell state.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero setting weights and point masses are included and cause both joint laws to vanish at the corresponding trials.",
+      "clause": "independent-setting-laws",
+      "conclusion": "Definition Two maximizes over independent setting laws, with the local-model infimum inside both suprema.",
+      "definitions": "Each simplex consists of nonnegative weights with sum one. The setting probability is the product of the two weights at the trial settings.",
+      "dependencies": "Definition Two and the final paragraph of Section Four subsection B give the unqualified convention. The product formula also appears in Section Two subsection A.",
+      "hypotheses": "Each party has a positive finite number of settings. Setting probabilities may be zero.",
+      "nonvacuity": "Both setting simplexes contain a uniform distribution, including the binary uniform marginals used for the reference.",
+      "quantifiers": "The two outer suprema range independently over both parties’ entire setting simplexes, which enumerates every product law.",
+      "scope_and_credit": "The adjacent Conjectures One and Two explicitly change the setting convention to include correlated laws. The authors leave Conjecture Three under Definition Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero mixture weights are allowed. A deterministic response pair is represented by the distribution concentrated at that pair.",
+      "clause": "local-response-mixtures",
+      "conclusion": "The finite-sum local law matches the marginal of the joint response distribution used to define the competing set of local theories.",
+      "definitions": "The paired response type is a product of dependent functions. The conditional probability sums the mixture weights whose chosen responses agree with both observed outcomes.",
+      "dependencies": "Section Two subsection D, Equation Two and Appendix One equation Thirty specify the response tuple and its marginals.",
+      "hypotheses": "Every setting has a positive number of outcomes, and one common probability mixture supplies the responses at all settings.",
+      "nonvacuity": "The positive outcome counts supply a response for each setting, giving a nonempty response space and a uniform mixture over it.",
+      "quantifiers": "The infimum ranges over every probability mixture of deterministic response pairs. Each response has one component for each setting of its own party.",
+      "scope_and_credit": "Wim van Dam, Richard D. Gill and Peter D. Grünwald define the local model used as the inner competitor for the fixed-state conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Trials at a zero-weight setting pair contribute zero to the sum, and the support test precedes evaluation of a finite sum.",
+      "clause": "joint-law-and-relative-entropy",
+      "conclusion": "The quantity minimized is relative entropy from the quantum joint law to the local joint law, with the outer product-setting optimization from Definition Two.",
+      "definitions": "The trial space pairs one dependent setting and outcome per party. Dividing the natural-log sum by the natural logarithm of two gives relative entropy in bits.",
+      "dependencies": "Section Two equations for the joint laws, Section Four subsection A equation Six and subsection B equation Nine specify the objective.",
+      "hypotheses": "Both laws use the same product setting distribution. The local conditional law comes from the single response mixture chosen in the inner optimization.",
+      "nonvacuity": "The uniform mixture over all response pairs gives a positive conditional local probability at every allowed event, hence finite divergence at each setting law.",
+      "quantifiers": "The event sum ranges over the selected settings and their allowed outcomes. The common setting law multiplies the conditional law on each side.",
+      "scope_and_credit": "The definition and bit convention come from the original paper. The numerical reference is computed for the paper’s fixed CHSH behavior.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When both weights vanish, totalized real division and real logarithm give a term multiplied by zero. The missing-support branch covers the positive-over-zero case.",
+      "clause": "relative-entropy-support",
+      "conclusion": "A positive quantum weight at a zero local weight yields positive infinity. Within the supported branch a zero quantum weight contributes zero.",
+      "definitions": "The condition that a zero local weight forces a zero quantum weight is the finite absolute-continuity criterion.",
+      "dependencies": "Section Four subsection A defines the direction and zero-mass conventions. Mathlib supplies the totalized real operations and extended real order.",
+      "hypotheses": "Joint probabilities are nonnegative by measurement normalization and positivity, simplex membership and the shared product weights.",
+      "nonvacuity": "Matching quantum and local laws in the identity-measurement example enter the finite branch and have zero divergence.",
+      "quantifiers": "The finite-divergence branch tests every trial event for support of the quantum law by the local law.",
+      "scope_and_credit": "The extended value implements the statistical divergence of the source, including experiments and setting laws on the simplex boundary.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both constants are strictly positive and each context has exactly two of each. The four conditional probabilities at each context sum to one.",
+      "clause": "exact-chsh-table",
+      "conclusion": "For the first three contexts the larger entries have equal outcomes. At the last context the larger entries have unequal outcomes, equivalent to the stated parity equation.",
+      "definitions": "The high probability is one quarter plus the square root of two divided by eight, and the low probability uses subtraction with the same magnitude.",
+      "dependencies": "Appendix Three subsection C gives the exact constants. Table Fourteen and Section Three equation Five give the context-by-context pattern.",
+      "hypotheses": "Settings are shifted from one and two to zero and one, and false and true become zero and one.",
+      "nonvacuity": "Appendix Three subsection C gives the four measurement bases inducing these entries. Local unitary transport preserves the entire table on the literal singlet.",
+      "quantifiers": "The table covers all sixteen choices of the two binary settings and two binary outcomes.",
+      "scope_and_credit": "The original authors provide the CHSH table and its fixed-experiment strength. The independent conjecture concerns comparison against all experiments on a singlet.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Transport preserves positivity and each identity sum, and preserves the probabilities of all sixteen trials.",
+      "clause": "chsh-realization-on-the-same-state",
+      "conclusion": "Transporting Bob’s effects by the unitary sending zero to one and one to minus zero takes the plus Bell state realization to the literal singlet.",
+      "definitions": "The realization uses two settings and two effects per setting for each party, with the same positivity, normalization and singlet Born pairing as the comparison.",
+      "dependencies": "The argument uses the bases in Appendix Three subsection C and invariance of the Born pairing under a local unitary.",
+      "hypotheses": "The witness uses the same shared normalized singlet as every competitor. The original CHSH bases are defined on the plus Bell state.",
+      "nonvacuity": "The four two-dimensional projective bases in Appendix Three provide specific local witnesses and their transport gives the required pair.",
+      "quantifiers": "There exist two local binary measurement families whose conditional laws agree with the CHSH entries for every setting and outcome.",
+      "scope_and_credit": "The original authors give the CHSH realization up to local equivalence. The existence conjunct records that the stated benchmark lies in the competition domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "No bound is imposed on the finite counts, and equality or a tie is allowed. Experiments with one setting or one outcome are included.",
+      "clause": "global-optimality-on-one-singlet",
+      "conclusion": "The strength of every competitor is at most the CHSH strength. The inequality together with realizability expresses that CHSH is a greatest attainable strength.",
+      "definitions": "Both sides use the same relative entropy and setting convention. The left side uses the induced experimental law, and the right side uses the exact CHSH table.",
+      "dependencies": "Section Six subsection D, Conjecture Three and its preceding fixed-state paragraph give the scope. Definition Two gives the optimization used on both sides.",
+      "hypotheses": "The reference is attainable on one fixed Bell singlet, as recorded by the preceding conjunct. Each competing experiment uses that state.",
+      "nonvacuity": "Valid measurements exist, and the benchmark is attainable, so the universal inequality asserts a substantive comparison to an available experiment.",
+      "quantifiers": "The bound applies to each positive finite pair of setting counts, each family of positive outcome counts and every valid local measurement pair.",
+      "scope_and_credit": "Conjecture Three was posed by Wim van Dam, Richard D. Gill and Peter D. Grünwald. The team’s fixed two-singlet theorem answers Conjecture Five.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "674a84751c0ac3227e2c2d91c5361ee15624441303734081f4efcdad998b0c27",
+  "repository": "lean4human/L4H-20261212-012824-8664-ChshStatisticalOptimalityOnOneBellSinglet",
+  "reviewer_operation": "site-review-e3H39mvbdy5Hj9UXn5laq_9poEJz8M0BHv57bOsLHw8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed preprint poses Conjecture Three in Section Six subsection D. Its preceding fixed-state paragraph varies measurements and even the counts of settings. Section Four subsection B designates independent setting distributions for unqualified statistical strength, and Section Four subsection A fixes the orientation, bit units and zero-mass conventions of relative entropy. Appendix One supplies the finite domains and local response tuples. Appendix Three and Table Fourteen identify the attainable CHSH table, while Section Five and Example Four explain its numerical strength. The comparison and the realization exhaust the original conjecture, and the displayed decimal reports the independently calculated reference strength. The team theorem is credited to the separate Conjecture Five.",
+  "source_digest": "630415527c33d6403b6cbd023e87f9455036a070e95af414b006749cc976848e",
+  "target_id": "proposition"
+}
